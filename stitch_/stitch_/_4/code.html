@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>生命之弧管理后台 - 领养申请审核</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#4b1b00",
+              "surface-container-highest": "#f5ded4",
+              "error-dim": "#791903",
+              "on-secondary-container": "#305c24",
+              "outline-variant": "#c3aea5",
+              "secondary-dim": "#315d25",
+              "secondary-container": "#bdf1a8",
+              "secondary": "#3d6a30",
+              "on-tertiary-fixed-variant": "#6c5a22",
+              "tertiary-fixed-dim": "#ebd28f",
+              "surface-container-low": "#fff1eb",
+              "on-tertiary": "#fff8ef",
+              "surface-variant": "#f5ded4",
+              "surface-container": "#feeae2",
+              "on-secondary": "#ebffde",
+              "surface-bright": "#fff8f6",
+              "surface-container-high": "#f9e4db",
+              "inverse-on-surface": "#a79a95",
+              "tertiary-fixed": "#fae09b",
+              "primary-container": "#f97933",
+              "background": "#fff8f6",
+              "secondary-fixed": "#bdf1a8",
+              "on-error-container": "#6e1400",
+              "primary-fixed-dim": "#e86d27",
+              "on-primary-container": "#3c1400",
+              "on-error": "#fff7f6",
+              "on-secondary-fixed": "#1d4813",
+              "on-primary-fixed": "#000000",
+              "inverse-surface": "#130d0a",
+              "secondary-fixed-dim": "#afe29b",
+              "primary-dim": "#8e3900",
+              "surface-dim": "#edd5cc",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#f97933",
+              "primary-fixed": "#f97933",
+              "on-tertiary-container": "#615019",
+              "tertiary": "#705d26",
+              "tertiary-container": "#fae09b",
+              "surface-tint": "#a14100",
+              "error": "#a73b21",
+              "primary": "#a14100",
+              "on-tertiary-fixed": "#4d3e07",
+              "on-secondary-fixed-variant": "#3a662d",
+              "error-container": "#fd795a",
+              "tertiary-dim": "#63511b",
+              "on-background": "#3e2f29",
+              "on-surface": "#3e2f29",
+              "on-surface-variant": "#6d5b54",
+              "outline": "#8a776f",
+              "on-primary": "#fff7f5",
+              "surface": "#fff8f6"
+            },
+            fontFamily: {
+              "headline": ["'Noto Sans SC'", "sans-serif"],
+              "body": ["'Noto Sans SC'", "sans-serif"],
+              "label": ["'Noto Sans SC'", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Noto Sans SC', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 z-40 bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 flex flex-col py-6 px-4 text-sm antialiased">
+<div class="mb-10 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-orange-600 dark:text-orange-500 tracking-tight">生命之弧</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Arc of Life Admin</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span>宠物管理</span>
+</a>
+<!-- Active State: 领养申请审核 -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-orange-600 dark:text-orange-400 font-semibold border-r-4 border-orange-600 dark:border-orange-500 bg-orange-50/50 dark:bg-orange-900/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>领养申请审核</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-500 dark:text-slate-400 hover:text-orange-600 dark:hover:text-orange-400 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>用户管理</span>
+</a>
+</nav>
+<div class="mt-auto p-2">
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30">
+<p class="text-xs font-semibold text-on-surface-variant mb-2">需要帮助？</p>
+<button class="w-full py-2 bg-white text-primary text-xs font-bold rounded shadow-sm border border-outline-variant/20 hover:bg-orange-50 transition-colors">联系客服</button>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center h-16 ml-64 px-8 w-[calc(100%-16rem)] bg-white/80 dark:bg-slate-950/80 backdrop-blur-md docked full-width top-0 sticky z-30 border-b border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none text-sm">
+<div class="flex items-center w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm" placeholder="搜索申请、宠物或 ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg p-2 transition-all relative">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-orange-600 rounded-full border-2 border-white"></span>
+</button>
+<button class="hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg p-2 transition-all">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 pl-2 cursor-pointer hover:bg-slate-50 py-1.5 px-2 rounded-lg transition-colors">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">管理员个人资料</p>
+<p class="text-[10px] text-slate-500">超级管理员</p>
+</div>
+<img alt="Admin Avatar" class="w-9 h-9 rounded-full bg-slate-200" data-alt="Professional admin user avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALaUIH2K2QxcqTdKWYDjdnoVV065OgCBZ-xfwSj63jZ4YbcTJnKDI3oxX8kYe-Kv7JIWeD8ih8gstXf0nNIpsVaIRLQ2-dEClcN4Uf79gQ1AXmsTsOl0zZr9FagkWIicGSbc-WqJ90E1IYxWmT4MYubuWSEldbyRxDmXGAJWtP4SNGFJUJZLVCkvaDOV03pUkPdctKUjDYl8Khrs62opy3wpJNtHFfHWYea0dvXupz2rrMX3FJwL-MITWKNVNCNfYwpkv4LaRAJPM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-8 min-h-[calc(100vh-4rem)]">
+<div class="max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-2">领养申请审核</h2>
+<p class="text-on-surface-variant max-w-xl">管理并处理待办的领养申请。通过细致筛选，确保每只宠物都能找到完美的永远归宿。</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white border border-outline-variant text-on-surface font-semibold rounded-lg hover:bg-slate-50 transition-all text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+                        筛选
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-primary text-on-primary font-semibold rounded-lg hover:opacity-90 transition-all text-sm shadow-md">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                        导出报告
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Bento Grid (Contextual for Review Page) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">待处理</p>
+<p class="text-2xl font-extrabold text-on-surface">24</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">审核中</p>
+<p class="text-2xl font-extrabold text-on-surface">12</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">已通过</p>
+<p class="text-2xl font-extrabold text-on-surface">156</p>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">已拒绝</p>
+<p class="text-2xl font-extrabold text-on-surface">8</p>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">申请编号</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">申请人姓名</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">宠物名称</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">提交日期</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">状态</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1: 审核中 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">#APP-9234</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600">JS</div>
+<span class="text-sm font-semibold text-on-surface">Jane Smith</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-medium">Luna (金毛寻回犬)</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023年10月24日</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                                        审核中
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold text-secondary bg-secondary-container/30 hover:bg-secondary-container/60 rounded transition-all border border-secondary/20">同意</button>
+<button class="px-3 py-1.5 text-xs font-bold text-error bg-error-container/10 hover:bg-error-container/20 rounded transition-all border border-error/20">拒绝</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: 审核中 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">#APP-9235</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600">ML</div>
+<span class="text-sm font-semibold text-on-surface">Michael Lee</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-medium">Oliver (狸花猫)</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023年10月25日</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                                        审核中
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold text-secondary bg-secondary-container/30 hover:bg-secondary-container/60 rounded transition-all border border-secondary/20">同意</button>
+<button class="px-3 py-1.5 text-xs font-bold text-error bg-error-container/10 hover:bg-error-container/20 rounded transition-all border border-error/20">拒绝</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: 待处理 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">#APP-9236</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600">RW</div>
+<span class="text-sm font-semibold text-on-surface">Robert Wilson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-medium">Max (比格犬)</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023年10月26日</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-100">
+                                        待处理
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold text-secondary bg-secondary-container/30 hover:bg-secondary-container/60 rounded transition-all border border-secondary/20">同意</button>
+<button class="px-3 py-1.5 text-xs font-bold text-error bg-error-container/10 hover:bg-error-container/20 rounded transition-all border border-error/20">拒绝</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: 待处理 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">#APP-9237</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600">AD</div>
+<span class="text-sm font-semibold text-on-surface">Alice Davis</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-medium">Bella (贵宾犬)</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023年10月26日</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-100">
+                                        待处理
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold text-secondary bg-secondary-container/30 hover:bg-secondary-container/60 rounded transition-all border border-secondary/20">同意</button>
+<button class="px-3 py-1.5 text-xs font-bold text-error bg-error-container/10 hover:bg-error-container/20 rounded transition-all border border-error/20">拒绝</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: 审核中 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">#APP-9238</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-slate-600">KT</div>
+<span class="text-sm font-semibold text-on-surface">Kevin Thompson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant font-medium">Milo (边境牧羊犬)</td>
+<td class="px-6 py-4 text-sm text-slate-500">2023年10月27日</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-100">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                                        审核中
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-3 py-1.5 text-xs font-bold text-secondary bg-secondary-container/30 hover:bg-secondary-container/60 rounded transition-all border border-secondary/20">同意</button>
+<button class="px-3 py-1.5 text-xs font-bold text-error bg-error-container/10 hover:bg-error-container/20 rounded transition-all border border-error/20">拒绝</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-medium">显示第 1 至 5 条，共 24 条申请</p>
+<div class="flex gap-2">
+<button class="p-1.5 rounded border border-slate-200 bg-white text-slate-400 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 text-xs font-bold bg-primary text-on-primary rounded">1</button>
+<button class="px-3 py-1 text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded">2</button>
+<button class="px-3 py-1 text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 rounded">3</button>
+<button class="p-1.5 rounded border border-slate-200 bg-white text-slate-400 hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Helper Section -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-primary/5 rounded-2xl p-8 border border-primary/10 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-bold text-primary mb-2">审核指南</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">在最终批准前，请务必核实申请人的联系信息并安排实地考察。所有“审核中”状态的申请必须在 72 小时内处理完毕。</p>
+<a class="text-sm font-bold text-primary flex items-center gap-1 hover:underline" href="#">
+                            查看完整规程
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-primary/10 select-none">verified_user</span>
+</div>
+<div class="bg-secondary/5 rounded-2xl p-8 border border-secondary/10 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xl font-bold text-secondary mb-2">宠物匹配洞察</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">我们的 AI 匹配得分显示，基于居住空间和生活方式的兼容性，<strong>Luna</strong> 与 <strong>Jane Smith</strong> 的匹配度为 85%。</p>
+<button class="px-4 py-2 bg-secondary text-on-secondary text-xs font-bold rounded-lg shadow-sm">对比申请人</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-9xl text-secondary/10 select-none">insights</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>

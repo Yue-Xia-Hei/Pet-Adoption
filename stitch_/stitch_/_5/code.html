@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#4b1b00",
+              "surface-container-highest": "#f5ded4",
+              "error-dim": "#791903",
+              "on-secondary-container": "#305c24",
+              "outline-variant": "#c3aea5",
+              "secondary-dim": "#315d25",
+              "secondary-container": "#bdf1a8",
+              "secondary": "#3d6a30",
+              "on-tertiary-fixed-variant": "#6c5a22",
+              "tertiary-fixed-dim": "#ebd28f",
+              "surface-container-low": "#fff1eb",
+              "on-tertiary": "#fff8ef",
+              "surface-variant": "#f5ded4",
+              "surface-container": "#feeae2",
+              "on-secondary": "#ebffde",
+              "surface-bright": "#fff8f6",
+              "surface-container-high": "#f9e4db",
+              "inverse-on-surface": "#a79a95",
+              "tertiary-fixed": "#fae09b",
+              "primary-container": "#f97933",
+              "background": "#fff8f6",
+              "secondary-fixed": "#bdf1a8",
+              "on-error-container": "#6e1400",
+              "primary-fixed-dim": "#e86d27",
+              "on-primary-container": "#3c1400",
+              "on-error": "#fff7f6",
+              "on-secondary-fixed": "#1d4813",
+              "on-primary-fixed": "#000000",
+              "inverse-surface": "#130d0a",
+              "secondary-fixed-dim": "#afe29b",
+              "primary-dim": "#8e3900",
+              "surface-dim": "#edd5cc",
+              "surface-container-lowest": "#ffffff",
+              "inverse-primary": "#f97933",
+              "primary-fixed": "#f97933",
+              "on-tertiary-container": "#615019",
+              "tertiary": "#705d26",
+              "tertiary-container": "#fae09b",
+              "surface-tint": "#a14100",
+              "error": "#a73b21",
+              "primary": "#a14100",
+              "on-tertiary-fixed": "#4d3e07",
+              "on-secondary-fixed-variant": "#3a662d",
+              "error-container": "#fd795a",
+              "tertiary-dim": "#63511b",
+              "on-background": "#3e2f29",
+              "on-surface": "#3e2f29",
+              "on-surface-variant": "#6d5b54",
+              "outline": "#8a776f",
+              "on-primary": "#fff7f5",
+              "surface": "#fff8f6"
+            },
+            fontFamily: {
+              "headline": ["Noto Sans SC"],
+              "body": ["Noto Sans SC"],
+              "label": ["Noto Sans SC"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 border-r fixed left-0 top-0 z-40 bg-white border-slate-200 flex flex-col py-6 px-4 text-sm antialiased">
+<div class="mb-8 px-2">
+<h1 class="text-xl font-bold text-orange-600 tracking-tight">生命之弧</h1>
+<p class="text-xs text-slate-500">生命之弧 管理后台</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-orange-600 font-semibold border-r-4 border-orange-600 bg-orange-50/50" href="#">
+<span class="material-symbols-outlined" data-icon="pets">pets</span>
+<span>宠物管理</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span>申请审核</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 hover:bg-slate-50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>用户管理</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<div class="flex items-center gap-3 p-2 bg-slate-50 rounded-xl">
+<img alt="生命之弧管理员头像" class="w-8 h-8 rounded-full border border-orange-200" data-alt="生命之弧官方管理员头像图标" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvXP-zPLAYAvk8KoIJT64asVHSN5xyXHdTPwfVU6p4DTB9JwQis2OWXMOQhmoDd8e7UYIdRMPK1mcj7uH5mjZ11Q0x1FqajNPV-S4fFSfs7NX-8wvqXQR8nS4E47Q7azeVUiD0uOIe_5h0nwTpA2Al7uMbhF3ByVh4JgCO1iIUwTs2DFWXzYH2LvkOzjcUVMRU__7t15ar_n-k6D4e19c2n1hDdIEutV-tSXj0u2loQCehS0YLMMIZDayMzUJGCAbyy7u5CBQ6Qjk"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate">管理员用户</p>
+<p class="text-[10px] text-slate-500 truncate">admin@arcoflife.org</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 ml-64 px-8 w-[calc(100%-16rem)] bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm sticky top-0 z-30 text-sm">
+<div class="flex items-center bg-slate-100 rounded-full px-4 py-2 w-96">
+<span class="material-symbols-outlined text-slate-400 text-lg mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-full" placeholder="搜索宠物、申请..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-100 rounded-lg p-2 transition-all relative">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-orange-600 rounded-full border-2 border-white"></span>
+</button>
+<button class="hover:bg-slate-100 rounded-lg p-2 transition-all">
+<span class="material-symbols-outlined text-slate-600" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-6 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="font-medium text-slate-700">管理员个人资料</span>
+<img alt="管理员头像" class="w-8 h-8 rounded-full bg-orange-100" data-alt="高质量专业管理员个人形象照" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTmwvlP9zPguce7BmBIBtFoprgsrmP5s0R_xjVNrACXpojVX1o-3sgNrBSve79VHETxndoT_gmlFawvSSCEMQlt-2t-nL3umv4KXhMn4H_AMmJLyvzH255I3Vz9aoIUCVK9kKthnF5CUt12ScTmDwiUIYJDY8pXaQkWkpQfLnZdcTvVsxXhkWrgps2hfO77sYXKEidq-FHepI19Aac8APUE4cIbTcsFf4_vUPVF51SKCFafWHL_gNr0f2rfsy_CIhMYtTF3wmaVXk"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 p-8 min-h-[calc(100vh-4rem)]">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
+<a class="hover:text-orange-600" href="#">控制台</a>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-orange-600" href="#">宠物管理</a>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-orange-600 font-medium">上传宠物信息</span>
+</nav>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight">上传宠物信息</h2>
+<p class="text-on-surface-variant mt-1">向生命之弧领养数据库添加一位新伙伴。</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-lg border border-outline text-on-surface-variant font-medium hover:bg-slate-50 transition-all active:scale-95">保存草稿</button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95">立即发布</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Primary Details -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Basic Information Card -->
+<section class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600" data-icon="badge">badge</span>
+</div>
+<h3 class="text-lg font-bold">基本信息</h3>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">宠物姓名</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all" placeholder="例如：Luna" type="text"/>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">品种</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all" placeholder="例如：金毛寻回犬" type="text"/>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">年龄</label>
+<select class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all">
+<option>幼年 (0-1岁)</option>
+<option>青年 (1-3岁)</option>
+<option>成年 (3-7岁)</option>
+<option>老年 (7岁以上)</option>
+</select>
+</div>
+<div class="col-span-2 sm:col-span-1">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">性别</label>
+<div class="flex gap-4">
+<label class="flex-1 flex items-center justify-center gap-2 p-2.5 border rounded-lg cursor-pointer border-slate-200 hover:bg-slate-50 transition-all has-[:checked]:bg-orange-50 has-[:checked]:border-orange-600 has-[:checked]:text-orange-600">
+<input checked="" class="hidden" name="gender" type="radio"/>
+<span class="material-symbols-outlined text-lg" data-icon="male">male</span> 公
+                                    </label>
+<label class="flex-1 flex items-center justify-center gap-2 p-2.5 border rounded-lg cursor-pointer border-slate-200 hover:bg-slate-50 transition-all has-[:checked]:bg-orange-50 has-[:checked]:border-orange-600 has-[:checked]:text-orange-600">
+<input class="hidden" name="gender" type="radio"/>
+<span class="material-symbols-outlined text-lg" data-icon="female">female</span> 母
+                                    </label>
+</div>
+</div>
+</div>
+</section>
+<!-- Personality & Health Card -->
+<section class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="mood">mood</span>
+</div>
+<h3 class="text-lg font-bold">健康与性格</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-3">性格特征</label>
+<div class="flex flex-wrap gap-2">
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input checked="" class="hidden" type="checkbox"/> 活泼
+                                    </label>
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="hidden" type="checkbox"/> 安静
+                                    </label>
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="hidden" type="checkbox"/> 亲人
+                                    </label>
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input checked="" class="hidden" type="checkbox"/> 聪明
+                                    </label>
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="hidden" type="checkbox"/> 胆小
+                                    </label>
+<label class="px-4 py-2 rounded-full border border-slate-200 text-xs font-medium cursor-pointer transition-all hover:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:checked]:border-primary">
+<input class="hidden" type="checkbox"/> 护主
+                                    </label>
+<button class="px-3 py-1.5 rounded-full border border-dashed border-slate-300 text-slate-400 flex items-center gap-1 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="text-xs">添加新标签</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">疫苗接种</label>
+<input class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all" placeholder="例如：猫三联、狂犬疫苗、狂犬病" type="text"/>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">医疗史</label>
+<textarea class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all" placeholder="任何既往手术、过敏史或慢性病..." rows="3"></textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Story Section -->
+<section class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_stories">auto_stories</span>
+</div>
+<h3 class="text-lg font-bold">宠物故事</h3>
+</div>
+<label class="block text-sm font-semibold text-on-surface-variant mb-1.5">详细介绍</label>
+<textarea class="w-full rounded-lg border-slate-200 focus:border-primary focus:ring-primary/20 transition-all" placeholder="讲述 Luna 的故事... 她从哪里来？她喜欢什么？什么样的家庭最适合她？" rows="8"></textarea>
+<p class="text-[10px] text-slate-400 mt-2">建议：200-500 字，以获得更好的领养转化率。</p>
+</section>
+</div>
+<!-- Right Column: Media & Meta -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Photo Upload Card -->
+<section class="bg-white rounded-xl p-6 shadow-sm border border-slate-100">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-600" data-icon="photo_library">photo_library</span>
+</div>
+<h3 class="text-lg font-bold">照片</h3>
+</div>
+<div class="space-y-4">
+<div class="relative group cursor-pointer aspect-square rounded-xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center transition-all hover:bg-orange-50 hover:border-orange-300">
+<span class="material-symbols-outlined text-4xl text-slate-400 group-hover:text-orange-400 mb-2" data-icon="add_a_photo">add_a_photo</span>
+<span class="text-xs font-semibold text-slate-500 group-hover:text-orange-600">主封面照片</span>
+<p class="text-[10px] text-slate-400 mt-1">支持 PNG, JPG，最大 10MB</p>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="aspect-square rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-300 cursor-pointer hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<div class="aspect-square rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-300 cursor-pointer hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<div class="aspect-square rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-300 cursor-pointer hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Section -->
+<section class="bg-orange-600 rounded-xl p-6 shadow-lg shadow-orange-200 relative overflow-hidden">
+<!-- Abstract Background Decoration -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<h3 class="text-white font-bold mb-4 relative z-10">状态与可见性</h3>
+<div class="space-y-4 relative z-10">
+<div>
+<label class="block text-xs font-medium text-orange-100 mb-2">发布状态</label>
+<select class="w-full bg-white/10 border-white/20 text-white rounded-lg focus:ring-white/20 focus:border-white/40 text-sm">
+<option class="text-on-surface">立即发布</option>
+<option class="text-on-surface">定时发布</option>
+<option class="text-on-surface">仅保存草稿</option>
+</select>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/10 rounded-lg">
+<span class="text-xs text-white">在精选列表中显示</span>
+<div class="w-10 h-5 bg-white/30 rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Help -->
+<section class="bg-surface-container rounded-xl p-5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-orange-600 mt-0.5" data-icon="lightbulb">lightbulb</span>
+<div>
+<p class="text-xs font-bold mb-1">上传提示</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                                    在自然光线下拍摄的高质量照片可将领养关注度提高 70%。请确保能清晰看到宠物的面部。
+                                </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="mt-12 flex items-center justify-between border-t border-slate-200 pt-8 mb-12">
+<button class="flex items-center gap-2 text-slate-500 hover:text-orange-600 font-medium transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                    舍弃更改
+                </button>
+<div class="flex gap-4">
+<p class="text-xs text-slate-400 mt-3 mr-4">最近保存：刚刚</p>
+<button class="px-12 py-3.5 rounded-xl bg-primary text-on-primary font-bold shadow-xl shadow-primary/25 hover:translate-y-[-2px] transition-all active:translate-y-0">
+                        发布领养信息
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-outline-variant: #c3aea5;
+  --color-on-surface: #3e2f29;
+  --color-surface-container: #feeae2;
+  --color-surface: #fff8f6;
+  --color-on-primary: #fff7f5;
+  --color-surface-container-low: #fff1eb;
+  --color-on-tertiary: #fff8ef;
+  --color-tertiary: #705d26;
+  --color-primary-container: #f97933;
+  --color-secondary: #3d6a30;
+  --color-outline: #8a776f;
+  --color-background: #fff8f6;
+  --color-error: #a73b21;
+  --color-tertiary-container: #fae09b;
+  --color-secondary-container: #bdf1a8;
+  --color-surface-variant: #f5ded4;
+  --color-on-primary-container: #3c1400;
+  --color-primary: #a14100;
+  --color-on-secondary: #ebffde;
+  --color-on-background: #3e2f29;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-secondary-container: #305c24;
+  --color-on-surface-variant: #6d5b54;
+  --color-surface-container-highest: #f5ded4;
+  --font-sans: 'Noto Sans SC', 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}

@@ -1,0 +1,580 @@
+-- Arc of Life Unified Database SQL
+-- Target: new unified Supabase project
+-- Principle:
+--   1) pets / applications schema and seed data follow the client-side model
+--   2) preserve controller-side admin capability via admin_users and review fields
+--   3) users table is unified and intentionally NOT foreign-keyed to auth.users,
+--      so legacy business data can be imported first into a fresh database
+
+create extension if not exists pgcrypto;
+
+-- ==========================================
+-- 1. Helper function
+-- ==========================================
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = timezone('utc', now());
+  return new;
+end;
+$$;
+
+-- ==========================================
+-- 2. Enum types
+-- ==========================================
+do $$
+begin
+  if not exists (select 1 from pg_type where typname = 'application_status') then
+    create type public.application_status as enum ('pending', 'reviewing', 'approved', 'rejected');
+  end if;
+
+  if not exists (select 1 from pg_type where typname = 'pet_status') then
+    create type public.pet_status as enum ('available', 'processing', 'reserved', 'adopted', 'offline');
+  end if;
+end
+$$;
+
+-- ==========================================
+-- 3. Core tables
+-- ==========================================
+create table if not exists public.users (
+  id uuid primary key,
+  email text unique,
+  full_name text not null,
+  avatar_url text,
+  rescued_count integer not null default 0,
+  role text not null default 'user' check (role in ('user', 'admin')),
+  status text not null default 'active' check (status in ('active', 'disabled')),
+  phone text,
+  city text,
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create table if not exists public.admin_users (
+  id uuid primary key default gen_random_uuid(),
+  auth_user_id uuid not null unique,
+  email text not null unique,
+  full_name text not null,
+  avatar_url text,
+  role text not null default 'admin' check (role in ('super_admin', 'admin', 'reviewer')),
+  status text not null default 'active' check (status in ('active', 'disabled')),
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create table if not exists public.pets (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  type text not null check (type in ('dog', 'cat', 'other')),
+  breed text,
+  age_text text,
+  gender text,
+  weight_text text,
+  location text,
+  characteristics text[],
+  health_status jsonb,
+  story text,
+  image_url text,
+  status public.pet_status not null default 'available',
+
+  -- controller compatibility fields
+  description text,
+  personality_tags text[] not null default '{}',
+  vaccination_info text,
+  medical_history text,
+  age_group text,
+  age_value integer,
+
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+create table if not exists public.pet_favorites (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.users(id) on delete cascade,
+  pet_id uuid not null references public.pets(id) on delete cascade,
+  created_at timestamptz not null default timezone('utc', now()),
+  unique(user_id, pet_id)
+);
+
+create table if not exists public.applications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.users(id) on delete cascade,
+  pet_id uuid not null references public.pets(id) on delete cascade,
+  applicant_name text not null,
+  contact_info text not null,
+  motivation text not null,
+  living_environment text not null,
+  environment_images text[],
+  agreement_signed boolean not null default false,
+  status public.application_status not null default 'pending',
+  rejection_reason text,
+
+  -- controller compatibility fields
+  housing_type text,
+  review_note text,
+  reviewed_at timestamptz,
+  reviewed_by uuid references public.admin_users(id) on delete set null,
+
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
+);
+
+-- ==========================================
+-- 4. Indexes
+-- ==========================================
+create index if not exists idx_users_status on public.users(status);
+create index if not exists idx_users_role on public.users(role);
+create index if not exists idx_users_created_at on public.users(created_at desc);
+
+create index if not exists idx_admin_users_status on public.admin_users(status);
+create index if not exists idx_admin_users_role on public.admin_users(role);
+
+create index if not exists idx_pets_status on public.pets(status);
+create index if not exists idx_pets_type on public.pets(type);
+create index if not exists idx_pets_created_at on public.pets(created_at desc);
+
+create index if not exists idx_pet_favorites_user_id on public.pet_favorites(user_id);
+create index if not exists idx_pet_favorites_pet_id on public.pet_favorites(pet_id);
+
+create index if not exists idx_applications_status on public.applications(status);
+create index if not exists idx_applications_pet_id on public.applications(pet_id);
+create index if not exists idx_applications_user_id on public.applications(user_id);
+create index if not exists idx_applications_created_at on public.applications(created_at desc);
+
+-- ==========================================
+-- 5. Triggers
+-- ==========================================
+drop trigger if exists trg_users_set_updated_at on public.users;
+create trigger trg_users_set_updated_at
+before update on public.users
+for each row
+execute function public.set_updated_at();
+
+drop trigger if exists trg_admin_users_set_updated_at on public.admin_users;
+create trigger trg_admin_users_set_updated_at
+before update on public.admin_users
+for each row
+execute function public.set_updated_at();
+
+drop trigger if exists trg_pets_set_updated_at on public.pets;
+create trigger trg_pets_set_updated_at
+before update on public.pets
+for each row
+execute function public.set_updated_at();
+
+drop trigger if exists trg_applications_set_updated_at on public.applications;
+create trigger trg_applications_set_updated_at
+before update on public.applications
+for each row
+execute function public.set_updated_at();
+
+-- ==========================================
+-- 6. RLS
+-- ==========================================
+alter table public.users enable row level security;
+alter table public.admin_users enable row level security;
+alter table public.pets enable row level security;
+alter table public.pet_favorites enable row level security;
+alter table public.applications enable row level security;
+
+-- Clean old policies if rerun
+DROP POLICY IF EXISTS "Public profiles are viewable by everyone." ON public.users;
+DROP POLICY IF EXISTS "Users can insert their own profile." ON public.users;
+DROP POLICY IF EXISTS "Users can update own profile." ON public.users;
+DROP POLICY IF EXISTS "admin users can read self" ON public.admin_users;
+DROP POLICY IF EXISTS "Pets are viewable by everyone." ON public.pets;
+DROP POLICY IF EXISTS "Users can manage their own favorites." ON public.pet_favorites;
+DROP POLICY IF EXISTS "Users can View their own favorites." ON public.pet_favorites;
+DROP POLICY IF EXISTS "Users can view own applications" ON public.applications;
+DROP POLICY IF EXISTS "Users can create applications" ON public.applications;
+DROP POLICY IF EXISTS "Users can update own pending applications" ON public.applications;
+DROP POLICY IF EXISTS "Admins can view all applications" ON public.applications;
+DROP POLICY IF EXISTS "Admins can update all applications" ON public.applications;
+DROP POLICY IF EXISTS "Admins can manage pets" ON public.pets;
+
+create policy "Public profiles are viewable by everyone."
+on public.users for select
+using (true);
+
+create policy "Users can insert their own profile."
+on public.users for insert
+with check (auth.uid() = id);
+
+create policy "Users can update own profile."
+on public.users for update
+using (auth.uid() = id);
+
+create policy "admin users can read self"
+on public.admin_users for select
+using (auth.uid() = auth_user_id);
+
+create policy "Pets are viewable by everyone."
+on public.pets for select
+using (true);
+
+create policy "Admins can manage pets"
+on public.pets for all
+using (
+  exists (
+    select 1 from public.admin_users au
+    where au.auth_user_id = auth.uid() and au.status = 'active'
+  )
+)
+with check (
+  exists (
+    select 1 from public.admin_users au
+    where au.auth_user_id = auth.uid() and au.status = 'active'
+  )
+);
+
+create policy "Users can manage their own favorites."
+on public.pet_favorites for all
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+
+create policy "Users can view own applications"
+on public.applications for select
+using (
+  auth.uid() = user_id
+  or exists (
+    select 1 from public.admin_users au
+    where au.auth_user_id = auth.uid() and au.status = 'active'
+  )
+);
+
+create policy "Users can create applications"
+on public.applications for insert
+with check (auth.uid() = user_id);
+
+create policy "Users can update own pending applications"
+on public.applications for update
+using (auth.uid() = user_id and status = 'pending')
+with check (auth.uid() = user_id);
+
+create policy "Admins can update all applications"
+on public.applications for update
+using (
+  exists (
+    select 1 from public.admin_users au
+    where au.auth_user_id = auth.uid() and au.status = 'active'
+  )
+)
+with check (
+  exists (
+    select 1 from public.admin_users au
+    where au.auth_user_id = auth.uid() and au.status = 'active'
+  )
+);
+
+-- ==========================================
+-- 7. Seed migrated business data (client data first)
+-- ==========================================
+-- Legacy user profile placeholder for imported application rows.
+-- After auth migration / new login in the new project, you can update this record.
+insert into public.users (id, email, full_name, avatar_url, rescued_count, role, status)
+values (
+  '42801453-5a4f-48fb-a80b-7e6151f88c42',
+  'qq488826051@163.com',
+  '赵梦岭',
+  null,
+  0,
+  'user',
+  'active'
+)
+on conflict (id) do update
+set email = excluded.email,
+    full_name = excluded.full_name,
+    updated_at = timezone('utc', now());
+
+insert into public.pets (
+  id, name, type, breed, age_text, gender, weight_text, location,
+  characteristics, health_status, story, image_url, status, created_at,
+  description, personality_tags, vaccination_info, medical_history, age_group, age_value
+)
+values
+(
+  '11d263d1-fb7e-4051-89a7-9e30edbcb8c5', '年年', 'dog', '柴犬', '1岁6个月', '母', '10kg', '北京市 · 朝阳区',
+  ARRAY['聪明警觉','爱散步','性格独立'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-05"}',
+  '年年性格独立但不冷漠，熟悉后会主动靠近主人。它喜欢户外活动，适合生活规律、愿意每日遛狗的家庭。',
+  'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '年年性格独立但不冷漠，熟悉后会主动靠近主人。它喜欢户外活动，适合生活规律、愿意每日遛狗的家庭。', ARRAY['聪明警觉','爱散步','性格独立'],
+  '已完成免疫，已驱虫，最近体检 2026-03-05', null, 'young', 18
+),
+(
+  '38cdb5a9-b362-44f4-a955-a6766bdcef36', '布丁', 'dog', '金毛寻回犬', '2 岁', '公', '24 kg', '上海',
+  ARRAY['温顺亲人','活力十足'], null, null,
+  'https://lh3.googleusercontent.com/...', 'available', '2026-03-21 07:11:24.30798+00',
+  null, ARRAY['温顺亲人','活力十足'], null, null, 'adult', 24
+),
+(
+  '4472d598-746c-498a-9beb-a88a3031a3d0', '豆豆', 'dog', '柯基犬', '3岁', '公', '12kg', '广州市 · 天河区',
+  ARRAY['亲近小孩','食欲很好','适应力强'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-02-28"}',
+  '豆豆曾由前主人因搬家无法继续照顾而送养。它情绪稳定、喜欢陪伴，非常适合首次养犬家庭。',
+  'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '豆豆曾由前主人因搬家无法继续照顾而送养。它情绪稳定、喜欢陪伴，非常适合首次养犬家庭。', ARRAY['亲近小孩','食欲很好','适应力强'],
+  '已完成免疫，已驱虫，最近体检 2026-02-28', null, 'adult', 36
+),
+(
+  '44c15b77-07fd-42ae-ac56-292102ada093', '布丁', 'dog', '金毛寻回犬', '2岁', '公', '24kg', '上海市 · 静安区',
+  ARRAY['温顺亲人','活力十足','已接种'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-10"}',
+  '布丁原本在小区附近流浪，被志愿者救助后逐渐恢复健康。它非常亲人，喜欢和人互动，适合有耐心的家庭领养。',
+  'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '布丁原本在小区附近流浪，被志愿者救助后逐渐恢复健康。它非常亲人，喜欢和人互动，适合有耐心的家庭领养。', ARRAY['温顺亲人','活力十足','已接种'],
+  '已完成免疫，已驱虫，最近体检 2026-03-10', null, 'adult', 24
+),
+(
+  '5110c26c-a1ef-4b41-81b1-d6a404233bd0', '雪球', 'cat', '英短白猫', '1岁', '母', '4kg', '上海市 · 浦东新区',
+  ARRAY['安静粘人','爱晒太阳','已绝育'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-08"}',
+  '雪球在救助站里一直表现得很温柔，喜欢安静地待在人身边。它适合居家环境稳定、喜欢陪伴型猫咪的主人。',
+  'https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '雪球在救助站里一直表现得很温柔，喜欢安静地待在人身边。它适合居家环境稳定、喜欢陪伴型猫咪的主人。', ARRAY['安静粘人','爱晒太阳','已绝育'],
+  '已完成免疫，已驱虫，最近体检 2026-03-08', null, 'young', 12
+),
+(
+  '7c711e4b-f991-4c76-a70b-2443ae3934f1', '阿福', 'dog', '中华田园犬', '4岁', '公', '20kg', '杭州市 · 西湖区',
+  ARRAY['忠诚安静','看家能力强','身体健康'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-01"}',
+  '阿福被救助时长期在工地附近觅食，如今已恢复稳定状态。它安静沉稳，对熟人十分忠诚，适合空间较大的家庭。',
+  'https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '阿福被救助时长期在工地附近觅食，如今已恢复稳定状态。它安静沉稳，对熟人十分忠诚，适合空间较大的家庭。', ARRAY['忠诚安静','看家能力强','身体健康'],
+  '已完成免疫，已驱虫，最近体检 2026-03-01', null, 'adult', 48
+),
+(
+  '92241ae6-d765-4df5-9de7-95b5e6cf4e05', '芝麻', 'cat', '狸花猫', '8个月', '母', '3kg', '武汉市 · 洪山区',
+  ARRAY['活泼好奇','喜欢玩具','适应力强'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-15"}',
+  '芝麻是在校园里被发现的小猫，经过照顾后状态良好。它活泼好动，适合喜欢互动和陪玩的主人。',
+  'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '芝麻是在校园里被发现的小猫，经过照顾后状态良好。它活泼好动，适合喜欢互动和陪玩的主人。', ARRAY['活泼好奇','喜欢玩具','适应力强'],
+  '已完成免疫，已驱虫，最近体检 2026-03-15', null, 'kitten', 8
+),
+(
+  '99e554aa-fa81-480e-a298-f9a162014246', '小满', 'cat', '美短', '1岁4个月', '母', '4.5kg', '深圳市 · 南山区',
+  ARRAY['聪明机灵','亲人不吵闹','毛发顺滑'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-11"}',
+  '小满被寄养家庭评价为非常好照顾，生活习惯稳定，不挑食。它适合上班族或安静环境中生活的家庭。',
+  'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '小满被寄养家庭评价为非常好照顾，生活习惯稳定，不挑食。它适合上班族或安静环境中生活的家庭。', ARRAY['聪明机灵','亲人不吵闹','毛发顺滑'],
+  '已完成免疫，已驱虫，最近体检 2026-03-11', null, 'young', 16
+),
+(
+  'c4cf21a2-8fa0-4d88-ae05-2a1f4baffcad', '可乐', 'dog', '边境牧羊犬', '2岁8个月', '母', '18kg', '成都市 · 武侯区',
+  ARRAY['学习能力强','精力旺盛','喜欢互动'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-12"}',
+  '可乐是一只非常聪明的边牧，能快速理解简单指令。它需要一定运动量，适合有时间陪伴和训练的主人。',
+  'https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '可乐是一只非常聪明的边牧，能快速理解简单指令。它需要一定运动量，适合有时间陪伴和训练的主人。', ARRAY['学习能力强','精力旺盛','喜欢互动'],
+  '已完成免疫，已驱虫，最近体检 2026-03-12', null, 'adult', 32
+),
+(
+  'd6f34963-889b-4c07-a131-4ef933f88250', '奶糖', 'cat', '布偶猫', '2岁', '公', '5kg', '南京市 · 鼓楼区',
+  ARRAY['颜值高','性格温和','喜欢被抱'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-03-02"}',
+  '奶糖原是家庭猫，因主人长期出差无力照顾而送养。它亲人温顺，适合希望养一只性格稳定猫咪的家庭。',
+  'https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '奶糖原是家庭猫，因主人长期出差无力照顾而送养。它亲人温顺，适合希望养一只性格稳定猫咪的家庭。', ARRAY['颜值高','性格温和','喜欢被抱'],
+  '已完成免疫，已驱虫，最近体检 2026-03-02', null, 'adult', 24
+),
+(
+  'eef9a337-4f3e-4a76-b882-766d8f09fbfc', '团子', 'cat', '橘猫', '3岁', '公', '6kg', '西安市 · 雁塔区',
+  ARRAY['贪吃亲人','情绪稳定','适合新手'], '{"dewormed":true,"vaccinated":true,"last_checkup":"2026-02-25"}',
+  '团子是一只典型的大橘，爱吃也爱睡，平时很亲人。它非常适合第一次养猫、想要轻松陪伴感的家庭。',
+  'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=800&q=80', 'available', '2026-03-21 09:12:21.19642+00',
+  '团子是一只典型的大橘，爱吃也爱睡，平时很亲人。它非常适合第一次养猫、想要轻松陪伴感的家庭。', ARRAY['贪吃亲人','情绪稳定','适合新手'],
+  '已完成免疫，已驱虫，最近体检 2026-02-25', null, 'adult', 36
+)
+on conflict (id) do update
+set name = excluded.name,
+    type = excluded.type,
+    breed = excluded.breed,
+    age_text = excluded.age_text,
+    gender = excluded.gender,
+    weight_text = excluded.weight_text,
+    location = excluded.location,
+    characteristics = excluded.characteristics,
+    health_status = excluded.health_status,
+    story = excluded.story,
+    image_url = excluded.image_url,
+    status = excluded.status,
+    description = excluded.description,
+    personality_tags = excluded.personality_tags,
+    vaccination_info = excluded.vaccination_info,
+    medical_history = excluded.medical_history,
+    age_group = excluded.age_group,
+    age_value = excluded.age_value,
+    updated_at = timezone('utc', now());
+
+insert into public.applications (
+  id, user_id, pet_id, applicant_name, contact_info, motivation,
+  living_environment, environment_images, agreement_signed, status,
+  rejection_reason, created_at, housing_type, review_note, reviewed_at, reviewed_by
+)
+values
+(
+  '1342c199-109a-4c43-89d3-baf50aec69a9',
+  '42801453-5a4f-48fb-a80b-7e6151f88c42',
+  '99e554aa-fa81-480e-a298-f9a162014246',
+  '赵梦岭',
+  'qq488826051@163.com',
+  'dsf',
+  'df',
+  null,
+  true,
+  'pending',
+  null,
+  '2026-03-21 09:13:17.707495+00',
+  null,
+  null,
+  null,
+  null
+),
+(
+  '28e3d865-92eb-4bea-8860-a088382170cd',
+  '42801453-5a4f-48fb-a80b-7e6151f88c42',
+  '38cdb5a9-b362-44f4-a955-a6766bdcef36',
+  '赵梦岭',
+  'qq488826051@163.com',
+  'dfg',
+  'fdsf',
+  null,
+  true,
+  'pending',
+  null,
+  '2026-03-21 09:04:53.387426+00',
+  null,
+  null,
+  null,
+  null
+)
+on conflict (id) do update
+set user_id = excluded.user_id,
+    pet_id = excluded.pet_id,
+    applicant_name = excluded.applicant_name,
+    contact_info = excluded.contact_info,
+    motivation = excluded.motivation,
+    living_environment = excluded.living_environment,
+    environment_images = excluded.environment_images,
+    agreement_signed = excluded.agreement_signed,
+    status = excluded.status,
+    rejection_reason = excluded.rejection_reason,
+    housing_type = excluded.housing_type,
+    review_note = excluded.review_note,
+    reviewed_at = excluded.reviewed_at,
+    reviewed_by = excluded.reviewed_by,
+    updated_at = timezone('utc', now());
+
+-- ==========================================
+-- 8. Admin auth seed
+-- ==========================================
+-- Important: this block seeds a Supabase Auth user for controller login.
+-- After first login, change the password immediately.
+
+do $$
+declare
+  seeded_user_id uuid;
+  seeded_admin_id uuid;
+begin
+  select id into seeded_user_id
+  from auth.users
+  where email = 'qq488826051@163.com'
+  limit 1;
+
+  if seeded_user_id is null then
+    seeded_user_id := gen_random_uuid();
+
+    insert into auth.users (
+      instance_id,
+      id,
+      aud,
+      role,
+      email,
+      encrypted_password,
+      email_confirmed_at,
+      raw_app_meta_data,
+      raw_user_meta_data,
+      created_at,
+      updated_at,
+      confirmation_token,
+      email_change,
+      email_change_token_new,
+      recovery_token
+    )
+    values (
+      '00000000-0000-0000-0000-000000000000',
+      seeded_user_id,
+      'authenticated',
+      'authenticated',
+      'qq488826051@163.com',
+      crypt('123456', gen_salt('bf')),
+      timezone('utc', now()),
+      '{"provider":"email","providers":["email"]}'::jsonb,
+      '{"full_name":"默认管理员"}'::jsonb,
+      timezone('utc', now()),
+      timezone('utc', now()),
+      '',
+      '',
+      '',
+      ''
+    );
+  else
+    update auth.users
+    set encrypted_password = crypt('123456', gen_salt('bf')),
+        email_confirmed_at = coalesce(email_confirmed_at, timezone('utc', now())),
+        raw_app_meta_data = '{"provider":"email","providers":["email"]}'::jsonb,
+        raw_user_meta_data = '{"full_name":"默认管理员"}'::jsonb,
+        updated_at = timezone('utc', now())
+    where id = seeded_user_id;
+  end if;
+
+  if not exists (
+    select 1 from auth.identities
+    where provider = 'email' and user_id = seeded_user_id
+  ) then
+    insert into auth.identities (
+      id,
+      user_id,
+      identity_data,
+      provider,
+      provider_id,
+      created_at,
+      updated_at,
+      last_sign_in_at
+    )
+    values (
+      gen_random_uuid(),
+      seeded_user_id,
+      jsonb_build_object('sub', seeded_user_id::text, 'email', 'qq488826051@163.com'),
+      'email',
+      seeded_user_id::text,
+      timezone('utc', now()),
+      timezone('utc', now()),
+      timezone('utc', now())
+    );
+  end if;
+
+  insert into public.users (id, email, full_name, avatar_url, rescued_count, role, status)
+  values (
+    seeded_user_id,
+    'qq488826051@163.com',
+    '赵梦岭',
+    null,
+    0,
+    'admin',
+    'active'
+  )
+  on conflict (id) do update
+  set email = excluded.email,
+      full_name = excluded.full_name,
+      role = excluded.role,
+      status = excluded.status,
+      updated_at = timezone('utc', now());
+
+  insert into public.admin_users (auth_user_id, email, full_name, role, status)
+  values (seeded_user_id, 'qq488826051@163.com', '默认管理员', 'super_admin', 'active')
+  on conflict (auth_user_id) do update
+  set email = excluded.email,
+      full_name = excluded.full_name,
+      role = excluded.role,
+      status = excluded.status,
+      updated_at = timezone('utc', now());
+end
+$$;

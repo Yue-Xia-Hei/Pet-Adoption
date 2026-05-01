@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>个人账号设置 - 领养系统管理后台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Source Han Sans SC', 'Source Han Sans CN', system-ui, sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#bdf1a8",
+              "surface-container-high": "#f9e4db",
+              "primary-fixed": "#f97933",
+              "tertiary-fixed": "#fae09b",
+              "on-primary": "#fff7f5",
+              "secondary-fixed-dim": "#afe29b",
+              "secondary": "#3d6a30",
+              "on-primary-container": "#3c1400",
+              "on-error-container": "#6e1400",
+              "on-secondary-container": "#305c24",
+              "tertiary-fixed-dim": "#ebd28f",
+              "surface-container-low": "#fff1eb",
+              "on-secondary-fixed": "#1d4813",
+              "error": "#a73b21",
+              "on-tertiary-container": "#615019",
+              "on-tertiary": "#fff8ef",
+              "primary-container": "#f97933",
+              "primary-dim": "#8e3900",
+              "primary": "#a14100",
+              "on-secondary-fixed-variant": "#3a662d",
+              "on-secondary": "#ebffde",
+              "inverse-surface": "#130d0a",
+              "surface-container-highest": "#f5ded4",
+              "tertiary-container": "#fae09b",
+              "on-error": "#fff7f6",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#edd5cc",
+              "tertiary": "#705d26",
+              "error-container": "#fd795a",
+              "surface-container": "#feeae2",
+              "secondary-fixed": "#bdf1a8",
+              "outline-variant": "#c3aea5",
+              "surface": "#fff8f6",
+              "on-background": "#3e2f29",
+              "background": "#fff8f6",
+              "secondary-dim": "#315d25",
+              "inverse-primary": "#f97933",
+              "surface-tint": "#a14100",
+              "inverse-on-surface": "#a79a95",
+              "primary-fixed-dim": "#e86d27",
+              "on-tertiary-fixed": "#4d3e07",
+              "on-primary-fixed-variant": "#4b1b00",
+              "surface-bright": "#fff8f6",
+              "on-surface-variant": "#6d5b54",
+              "on-tertiary-fixed-variant": "#6c5a22",
+              "surface-variant": "#f5ded4",
+              "on-primary-fixed": "#000000",
+              "on-surface": "#3e2f29",
+              "outline": "#8a776f",
+              "error-dim": "#791903",
+              "tertiary-dim": "#63511b"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen">
+<nav class="fixed left-0 top-0 h-full flex flex-col z-40 bg-white dark:bg-zinc-950 h-screen w-64 border-r border-zinc-200 dark:border-zinc-800 shadow-sm dark:shadow-none font-['Plus_Jakarta_Sans','Source_Han_Sans'] text-sm antialiased">
+<div class="p-6">
+<h1 class="text-xl font-bold text-orange-600 dark:text-orange-500">领养管理系统</h1>
+<p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Pet Adoption Admin</p>
+</div>
+<div class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-orange-600 dark:hover:text-orange-400 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">pets</span>
+<span>宠物管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-orange-600 dark:hover:text-orange-400 transition-colors active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span>申请审核</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400 font-bold border-r-4 border-orange-600 active:scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>用户管理</span>
+</a>
+</div>
+<div class="p-4 mt-auto border-t border-zinc-100 dark:border-zinc-800">
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low">
+<img alt="管理员头像" class="w-10 h-10 rounded-full object-cover" data-alt="Professional staff member portrait avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyME31VgufjhqLLE1KRDTzK9xoRXRdBu4gc8DrrN7gei2NqWhzODzmFLRcuaulVx3G_wwai362Lept3w-eCLavI9DDSSjwQdSVLeBDYdQXEbJG00MQ1Ey5MX0aoOPA04K8e9A16bxUgA6yEenaOMK5pILHd0Mah549nBoejqIEMhhvhDKBXqVgNDz22L-Y1upeDgiG7dH-AFeod-wtW0EfDQ9BCWTt0mZxo2JmLozufnnYm6B1U9_06LGn5-Dsj2p02QJbYrRcbyU"/>
+<div class="overflow-hidden">
+<p class="font-semibold text-on-surface truncate">张小明</p>
+<p class="text-xs text-on-surface-variant truncate">系统管理专员</p>
+</div>
+</div>
+</div>
+</nav>
+<header class="flex justify-between items-center h-16 px-6 ml-64 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="text-lg font-black text-zinc-900 dark:text-zinc-100">领养系统管理后台</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-surface-container rounded-full px-4 py-1.5">
+<span class="material-symbols-outlined text-outline text-sm">search</span>
+<input class="bg-transparent border-none text-sm focus:ring-0 w-48 placeholder:text-outline" placeholder="搜索功能..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-zinc-500">
+<span class="material-symbols-outlined cursor-pointer opacity-80 hover:opacity-100 hover:text-orange-600">notifications</span>
+<span class="material-symbols-outlined cursor-pointer opacity-80 hover:opacity-100 hover:text-orange-600">help_outline</span>
+</div>
+</div>
+</header>
+<main class="ml-64 p-8 min-h-[calc(100vh-64px)]">
+<div class="max-w-4xl mx-auto">
+<div class="mb-10">
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight">个人账号设置</h2>
+<p class="text-on-surface-variant mt-2">管理您的个人资料信息及账号安全安全设置</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<div class="md:col-span-4">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm border border-surface-container-highest">
+<div class="flex flex-col items-center text-center">
+<div class="relative group mb-6">
+<img alt="管理员头像" class="w-32 h-32 rounded-full object-cover border-4 border-primary-container shadow-lg" data-alt="Close up profile photo of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGHcxGxfSapmHOUz4XoH-UegwpV5y0x9DobUOvWdCVILN2tARg5RwpTaW0bhZWJuv4-3NfS4JNPOvubV-zip36RGLrCnvIuEOkJdkrAbOwsp57xzldFp2o5djQJy1j7YEiJZ40Ja3t7TZkECyuXvN8KVPmp6UdyQ0R_b3g60B1d0Qy_Y6lFg2jP39wkUb3QsSDnZPHH7mlaeF0VWzIuLr9OXmCnP6ktANt3Opf2J1cfA7pL5kUWhzTD_byImi_mcSUkSVPCC1YsOs"/>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-md hover:bg-primary-dim transition-colors">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<h3 class="text-xl font-bold text-on-surface">张小明</h3>
+<span class="mt-1 px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold rounded-full">系统管理专员</span>
+<div class="mt-6 w-full pt-6 border-t border-surface-container">
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface-variant">工号</span>
+<span class="font-medium text-on-surface">ST-9527</span>
+</div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface-variant">入职日期</span>
+<span class="font-medium text-on-surface">2023-05-20</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">账号状态</span>
+<span class="text-secondary font-bold">正常</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-8 space-y-6">
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest overflow-hidden">
+<div class="px-6 py-4 bg-surface-container-low border-b border-surface-container-highest">
+<h4 class="font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">lock</span>
+                                修改登录密码
+                            </h4>
+</div>
+<div class="p-8 space-y-6">
+<div class="space-y-4">
+<div class="grid grid-cols-1 gap-2">
+<label class="text-sm font-semibold text-on-surface-variant" for="current-password">当前密码</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary-container text-on-surface placeholder:text-outline-variant" id="current-password" placeholder="请输入当前使用的密码" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline text-xl cursor-pointer">visibility_off</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="grid grid-cols-1 gap-2">
+<label class="text-sm font-semibold text-on-surface-variant" for="new-password">新密码</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary-container text-on-surface placeholder:text-outline-variant" id="new-password" placeholder="设置新密码" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline text-xl cursor-pointer">visibility_off</span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<label class="text-sm font-semibold text-on-surface-variant" for="confirm-password">确认新密码</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary-container text-on-surface placeholder:text-outline-variant" id="confirm-password" placeholder="再次输入新密码" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline text-xl cursor-pointer">visibility_off</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+<div class="text-xs text-on-surface-variant leading-relaxed">
+                                    密码建议包含：
+                                    <ul class="list-disc list-inside mt-1 grid grid-cols-2">
+<li>至少 8 个字符</li>
+<li>大小写字母组合</li>
+<li>包含特殊字符</li>
+<li>不包含个人敏感信息</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="px-8 py-6 bg-surface-container-low border-t border-surface-container-highest flex justify-end">
+<button class="bg-primary text-on-primary px-10 py-3 rounded-lg font-bold shadow-md hover:bg-primary-dim active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                                保存更改
+                            </button>
+</div>
+</section>
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-tertiary-container rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-2xl">mail</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">邮箱绑定</h4>
+<p class="text-sm text-on-surface-variant">zhang.xiaoming@petadopt.com</p>
+</div>
+</div>
+<button class="text-primary font-bold text-sm hover:underline">更换邮箱</button>
+</div>
+</section>
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-secondary-container rounded-lg">
+<span class="material-symbols-outlined text-secondary text-2xl">phone_iphone</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">手机号绑定</h4>
+<p class="text-sm text-on-surface-variant">138 **** 9527</p>
+</div>
+</div>
+<button class="text-primary font-bold text-sm hover:underline">更换手机</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</body></html>
